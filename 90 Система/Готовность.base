@@ -1,0 +1,24 @@
+views:
+  - type: table
+    name: Незаполненные
+    filters:
+      and:
+        - '!file.inFolder("80 Архив")'
+        - or:
+            - Заполненность == "черновик"
+            - Заполненность == "start"
+    order:
+      - file.name
+      - tags
+      - Заполненность
+      - file.folder
+  - type: table
+    name: В работе (mid)
+    filters:
+      and:
+        - '!file.inFolder("80 Архив")'
+        - Заполненность == "mid"
+    order:
+      - file.name
+      - tags
+      - file.folder

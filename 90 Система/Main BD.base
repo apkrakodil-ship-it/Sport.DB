@@ -1,0 +1,63 @@
+views:
+  - type: cards
+    name: Упражнения
+    filters:
+      and:
+        - file.tags.contains("упражнение")
+        - \'!file.inFolder("80 Архив")\'
+    order:
+      - file.name
+      - Паттерн
+      - Мышцы
+      - Место
+      - Нагрузка сильно
+      - Заполненность
+    image: note.Картинка
+  - type: table
+    name: Тренировки
+    filters:
+      and:
+        - file.tags.contains("тренировка")
+        - \'!file.inFolder("80 Архив")\'
+    order:
+      - file.name
+      - Цель
+      - Место
+      - Длительность
+      - Оценка
+      - Заполненность
+  - type: table
+    name: Теория
+    filters:
+      and:
+        - file.tags.contains("инфо")
+        - \'!file.inFolder("80 Архив")\'
+    order:
+      - file.name
+      - Заполненность
+      - Доказательность
+      - Упражнения
+      - Дата
+  - type: table
+    name: Дневник
+    filters:
+      and:
+        - file.tags.contains("дневник")
+        - \'!file.inFolder("80 Архив")\'
+    order:
+      - file.name
+      - Дата
+      - Зона
+      - Тренировка
+    sort:
+      - property: Дата
+        direction: DESC
+  - type: cards
+    name: Люди
+    filters:
+      and:
+        - file.tags.contains("люди")
+    order:
+      - file.name
+      - tags
+    image: note.Poster
