@@ -1,10 +1,6 @@
 views:
   - type: cards
     name: Упражнения
-    filters:
-      and:
-        - file.tags.contains("упражнение")
-        - \'!file.inFolder("80 Архив")\'
     order:
       - file.name
       - Паттерн
@@ -40,10 +36,6 @@ views:
       - Дата
   - type: table
     name: Дневник
-    filters:
-      and:
-        - file.tags.contains("дневник")
-        - \'!file.inFolder("80 Архив")\'
     order:
       - file.name
       - Дата
